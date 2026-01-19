@@ -28,3 +28,8 @@ const filmCollection = collection(db, "film")
 export async function daftarFilm() {
   // Tab to edit
 }
+
+//fungsi untuk menambahkan film atau drama baru
+export async function tambahFilm(data) {
+  // Tab to edit
+}
