@@ -13,19 +13,35 @@
       <h1>Form Tambah Film</h1>
 
       <form id="formTambah">
-        <label>Judul</label>
-        <input type="text" id="Judul" />
+        <label>judul</label>
+        <input type="text" id="judul" />
 
         <label>Sinopsis</label>
-        <textarea name="Sinopsis" id="Sinopsis" rows="4"></textarea>
+        <textarea name="sinopsis" id="sinopsis" rows="4"></textarea>
 
-        <label>Aktor</label>
-        <input type="text" id="Aktor">
+        <label>aktor</label>
+        <input type="text" id="aktor">
 
         <button id="tombolSimpan" type="submit">Simpan</button>
       </form>
 
       <a href="daftar.html">Daftar Film</a>
     </div> 
+    
+    <script type="module">
+      import { tambahFilm } from './main.js'
+
+      // mengirimkan data film dari form
+      const formTambah = document.getElementById('formTambah')
+
+      // event ketika form disubmit (dikirim)
+      formTambah.addEventListener('submit', function (e) {
+        // mencegah reload halaman
+        e.preventDefault()
+
+        // eksekusi fungsi tambah data film
+        tambahFilm()
+      })
+    </script>
 </body>
 </html>
