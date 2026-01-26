@@ -21,13 +21,12 @@ const firebaseConfig = {
   appId: "1:996228614767:web:715bac465789728e9b9b9a"
 }
 const app = initializeApp(firebaseConfig)
-const db = getFirestore(app)
-const filmCollection = collection(db, "film")
-
-//fungsi untuk menampilkan daftar film dan drama
-export async function daftarFilm() {
+  const db = getFirestore(app)
+  const filmCollection = collection(db, "film")
   
-  // ambil snapshot data dari koleksi film
+  //fungsi untuk menampilkan daftar film dan drama
+  export async function daftarFilm() {
+    // ambil snapshot data dari koleksi film
   const snapshot = await getDocs(filmCollection)
 
   // ambil elemen tabel data
@@ -45,22 +44,22 @@ export async function daftarFilm() {
     // buat elemen baris baru
     const baris = document.createElement("tr")
 
-    // buat elemen kolom untuk Judul
+    // buat elemen kolom untuk judul
     const kolomJudul = document.createElement("td")
     kolomJudul.textContent = data.judul
 
-    // buat elemen untuk kolom Sinopsis 
+    // buat elemen untuk kolom sinopsis 
     const kolomSinopsis = document.createElement("td")
     kolomSinopsis.textContent = data.sinopsis
 
-    // buat elemen kolom untuk aktor
+    // buat elemen kolom untuk aktor 
     const kolomAktor = document.createElement('td')
     kolomAktor.textContent = data.aktor
-
-  
-    // buat elemen kolom untuk aksi
+    
     const kolomAksi = document.createElement('td')
     kolomAksi.textContent = data.aksi
+
+
     // tombol edit
     const tombolEdit = document.createElement('a')
     tombolEdit.textContent = 'Edit'
@@ -89,12 +88,11 @@ export async function daftarFilm() {
     tabel.appendChild(baris)
 
   })
-}
-
-//fungsi untuk menambahkan film atau drama baru
-export async function tambahFilm(data) {
+  }
   
-  // ambil nilai dari form
+  //fungsi untuk menambah film atau drama baru
+  export async function tambahFilm() {
+    // ambil nilai dari form
   const judul = document.getElementById('judul').value
   const sinopsis = document.getElementById('sinopsis').value
   const aktor = document.getElementById('aktor').value
@@ -103,9 +101,45 @@ export async function tambahFilm(data) {
   await addDoc(filmCollection, {
     judul: judul,
     sinopsis: sinopsis,
-    aktor: aktor 
+    aktor: aktor
   })
 
   // alihkan ke halaman daftar film
   window.location.href = 'daftar.html'
+  }
+  
+export async function hapusfilm(id) {
+if (!confirm("yakin ingin menghapus data ini?")) return
+  
+  // menghapus dokuemen film berdasarkan id
+  await deleteDoc(doc(db,"film",id))
+  
+  //refresh data film
+  await daftarFilm()
+
+}
+
+//fungsi untuk menampilkan data siswa berdasarkan id
+export async function ambilDataFilm(id) {
+  const docRef = doc(db, "film", id)
+  const docSnap = await getDoc(docRef)
+  
+  return await docSnap.data()
+}
+
+
+
+
+
+//fiungsi untuk mengubah data siswa
+export async function ubahDataFilm(id, judul, sinopsis, aktor) {
+  await updateDoc(doc(db, "film", id), {
+    judul: judul,
+    sinopsis: sinopsis,
+    aktor: aktor
+  })
+  
+  //alihlkan ke halaman daftar siswa
+  window.location.href = 'daftar.html'
+  // Tab to edit
 }
